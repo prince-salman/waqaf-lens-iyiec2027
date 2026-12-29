@@ -21,9 +21,12 @@ WAQAF-LENS: Mesin Penilaian Kelayakan Pembiayaan dan Audit Dampak Wakaf Uang Pro
 - `scripts/generate_figures.py` — Generator diagram monokrom dan grafik ilmiah 300 DPI.
 - `web/index.html` — Prototipe web multi-halaman *real-time* (siap deploy langsung ke Vercel / Netlify tanpa build step).
 
+## Tautan Publik
+- **Repositori GitHub:** https://github.com/prince-salman/waqaf-lens-iyiec2027
+- **Aplikasi Web Live (Vercel):** https://waqaf-lens-iyiec2027.vercel.app
+
 ## Cara Deploy Cepat ke Vercel
-1. Masuk ke `web/` atau unggah seluruh folder `web/` ke repositori GitHub publik.
-2. Di dashboard Vercel, pilih **Add New Project** → pilih repo → set *Output Directory* ke `web` (atau unggah langsung folder `web` ke Netlify Drop).
+Repositori ini sudah terhubung langsung ke proyek Vercel `waqaf-lens-iyiec2027` (`outputDirectory: "web"`). Setiap `git push` ke branch `main` otomatis memicu deployment produksi baru.
 
 ## Cara Impor Daftar Pustaka ke Mendeley
 1. Buka Mendeley Reference Manager → **+ Add new** → **Import library**.
