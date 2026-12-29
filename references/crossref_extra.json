@@ -1,0 +1,129 @@
+[
+  {
+    "doi": "10.33756/jlr.v5i1.15225",
+    "status": 200,
+    "year": 2023,
+    "journal": "Jambura Law Review",
+    "volume": "5",
+    "issue": "1",
+    "page": "98-117",
+    "title": "Cash Waqf Linked Sukuk Through Securities Crowdfunding in Indonesia",
+    "authors": [
+      {
+        "family": "Aufa",
+        "given": "Imtiyaz Wizni"
+      },
+      {
+        "family": "Pratama",
+        "given": "Anugrah Muhtarom"
+      },
+      {
+        "family": "Pati",
+        "given": "Umi Khaerah"
+      }
+    ],
+    "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "doi": "10.21154/joipad.v5i2.11968",
+    "status": "ERR",
+    "err": "HTTPSConnectionPool(host='api.crossref.org', port=443): Read timed out. (read timeout=12)"
+  },
+  {
+    "doi": "10.31004/joecy.v5i3.4674",
+    "status": 200,
+    "year": 2025,
+    "journal": "Journal of Innovative and Creativity (Joecy)",
+    "volume": "5",
+    "issue": "3",
+    "page": "31219-31229",
+    "title": "Rekonstruksi Tiga Pilar Kewenangan Sertifikasi Halal di Indonesia (Telaah Hukum Pembagian Tugas BPJPH, MUI, dan LPH dalam PP Nomor 42 Tahun 2024)",
+    "authors": [
+      {
+        "family": "Nadiansyah",
+        "given": "Ade"
+      },
+      {
+        "family": "Yusuf",
+        "given": "Muhammad"
+      },
+      {
+        "family": "Shabarullah",
+        "given": "Shabarullah"
+      }
+    ],
+    "license": [
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    ]
+  },
+  {
+    "doi": "10.21154/elbarka.v9i1.13285",
+    "status": "ERR",
+    "err": "HTTPSConnectionPool(host='api.crossref.org', port=443): Read timed out. (read timeout=12)"
+  },
+  {
+    "doi": "10.47467/alkharaj.v8i6.11931",
+    "status": 200,
+    "year": 2026,
+    "journal": "Al-Kharaj: Jurnal Ekonomi, Keuangan &amp; Bisnis Syariah",
+    "volume": "8",
+    "issue": "6",
+    "page": "2588-2600",
+    "title": "Pengaruh Kesadaran, Keterjangkauan Biaya, Dukungan Regulasi, dan Tekanan Pasar Terhadap Niat UMKM Memperoleh Sertifikasi Halal",
+    "authors": [
+      {
+        "family": "Abimanyu",
+        "given": "Satrio"
+      },
+      {
+        "family": "Indra",
+        "given": "Indra"
+      }
+    ],
+    "license": [
+      "https://creativecommons.org/licenses/by-nc-nd/4.0"
+    ]
+  },
+  {
+    "doi": "10.31004/joecy.v6i2.10576",
+    "status": "ERR",
+    "err": "HTTPSConnectionPool(host='api.crossref.org', port=443): Read timed out. (read timeout=12)"
+  },
+  {
+    "doi": "10.66955/aiebfr.v3i2.120",
+    "status": 200,
+    "year": 2026,
+    "journal": "Advance in Islamic Economics, Business and Finance Research",
+    "volume": "3",
+    "issue": "2",
+    "page": "85-92",
+    "title": "Utilization of QRIS Data-based Alternative Credit Scoring for MSME Financing Risk Mitigation at Sharia Banks in the Semarang Area",
+    "authors": [
+      {
+        "family": "Devina Kintan Dwiandini",
+        "given": ""
+      },
+      {
+        "family": "Candra Rohmansyah",
+        "given": ""
+      },
+      {
+        "family": "Nurudin",
+        "given": ""
+      },
+      {
+        "family": "Nur Huda",
+        "given": ""
+      },
+      {
+        "family": "Maltuf Fitri",
+        "given": ""
+      }
+    ],
+    "license": [
+      "https://creativecommons.org/licenses/by-nc-sa/4.0"
+    ]
+  }
+]

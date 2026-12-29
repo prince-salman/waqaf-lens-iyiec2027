@@ -1,0 +1,9 @@
+output/pdf_preview/
+output/*.docx
+output/*.pdf
+assets/logo_*
+.vercel/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

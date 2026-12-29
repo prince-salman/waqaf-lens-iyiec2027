@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAQAF-LENS — Platform Kelayakan Pembiayaan & Audit Dampak Wakaf Uang Produktif</title>
+<meta name="description" content="Penilaian kelayakan arus kas non-agunan dan buku besar audit dampak wakaf uang produktif (CWLD) bagi UMKM kuliner berkelanjutan di Kota Bandung.">
+<style>
+  :root {
+    --bg: #F6F8F7;
+    --surface: #FFFFFF;
+    --surface-2: #EEF3F0;
+    --border: #D5E0DA;
+    --text: #10201A;
+    --text-muted: #4B5F57;
+    --emerald: #0F3D2E;
+    --emerald-deep: #072219;
+    --emerald-soft: #1B5E47;
+    --emerald-tint: #E5EFEA;
+    --gold: #9A7418;
+    --gold-bg: #FAF4E4;
+    --danger: #9B2C2C;
+    --danger-bg: #FDECEC;
+    --ok: #166534;
+    --ok-bg: #E8F5EC;
+    --warn: #8A5A00;
+    --warn-bg: #FCF3DC;
+    --shadow: 0 1px 3px rgba(7,34,25,0.06), 0 8px 24px rgba(7,34,25,0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #08120F;
+    --surface: #0F1E19;
+    --surface-2: #162922;
+    --border: #254036;
+    --text: #EDF5F1;
+    --text-muted: #A1B7AD;
+    --emerald: #1F6F54;
+    --emerald-deep: #04180F;
+    --emerald-soft: #2B8A69;
+    --emerald-tint: #143026;
+    --gold: #D4AE4B;
+    --gold-bg: #2A2413;
+    --danger: #F28B82;
+    --danger-bg: #321818;
+    --ok: #7CD99B;
+    --ok-bg: #122B1D;
+    --warn: #E9C168;
+    --warn-bg: #2A2210;
+    --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font-family: inherit; font-size: 14px; color: inherit; }
+
+  /* Sticky Navbar */
+  .navbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0 20px;
+    height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: var(--emerald); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  [data-theme="dark"] .brand { color: var(--text); }
+  .brand-mark { width: 32px; height: 32px; border-radius: 7px; background: var(--emerald); display: grid; place-items: center; color: #F5F1E3; flex-shrink: 0; }
+  .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  .nav-btn {
+    padding: 8px 12px; border: none; background: transparent; cursor: pointer;
+    border-radius: 6px; font-weight: 500; font-size: 13.5px; color: var(--text-muted); transition: 0.15s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active { background: var(--emerald-tint); color: var(--emerald); font-weight: 600; }
+  [data-theme="dark"] .nav-btn.active { color: #9AE6C7; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .role-pill {
+    padding: 6px 10px; border: 1px solid var(--border); background: var(--surface-2);
+    border-radius: 6px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  .icon-btn {
+    width: 34px; height: 34px; border: 1px solid var(--border); background: var(--surface);
+    border-radius: 6px; display: grid; place-items: center; cursor: pointer; color: var(--text);
+  }
+  .btn-primary {
+    background: var(--emerald); color: #FFFFFF; border: 1px solid var(--emerald);
+    padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 13.5px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: 0.15s;
+  }
+  .btn-primary:hover { background: var(--emerald-deep); }
+  .btn-secondary {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 6px; font-weight: 500; font-size: 13.5px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .btn-secondary:hover { background: var(--surface-2); }
+  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid transparent; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 12.5px; }
+
+  /* Layout */
+  .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(155deg, #072219 0%, #0F3D2E 65%, #16513D 100%);
+    color: #F4F8F6; border-radius: 12px; padding: 48px 40px 42px;
+    box-shadow: var(--shadow); margin-bottom: 24px;
+    display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 36px; align-items: center;
+  }
+  .hero-kicker {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #E8CF84; margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; margin-bottom: 14px; }
+  .hero p { font-size: 15px; color: #D7E5DE; max-width: 560px; margin-bottom: 22px; }
+  .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-hero-gold {
+    background: #D4AE4B; color: #0B1B15; border: none; padding: 11px 18px;
+    border-radius: 7px; font-weight: 700; font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-hero-ghost {
+    background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28);
+    padding: 11px 18px; border-radius: 7px; font-weight: 600; font-size: 14px; cursor: pointer;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px; padding: 20px;
+  }
+  .hero-card-title { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #CBE0D6; margin-bottom: 14px; font-weight: 600; }
+  .hc-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 13.5px; }
+  .hc-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .hc-val { font-weight: 700; color: #F5E2A6; }
+
+  /* KPI Strip */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--text-muted); font-weight: 500; margin-bottom: 6px; }
+  .kpi-value { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; color: var(--emerald); }
+  [data-theme="dark"] .kpi-value { color: #E8F5EF; }
+  .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* Section & Cards */
+  .sec-title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 6px; }
+  .sec-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .step-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .step-num { width: 26px; height: 26px; border-radius: 6px; background: var(--emerald-tint); color: var(--emerald); font-weight: 700; font-size: 13px; display: grid; place-items: center; margin-bottom: 10px; }
+  [data-theme="dark"] .step-num { color: #9AE6C7; }
+  .step-box h3 { font-size: 14.5px; margin-bottom: 6px; }
+  .step-box p { font-size: 13px; color: var(--text-muted); }
+
+  /* Tables & Badges */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; padding: 10px 12px; background: var(--surface-2); color: var(--text-muted); font-weight: 600; font-size: 12.5px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .b-warn { background: var(--warn-bg); color: var(--warn); }
+  .b-gold { background: var(--gold-bg); color: var(--gold); }
+  .b-danger { background: var(--danger-bg); color: var(--danger); }
+  .b-emerald { background: var(--emerald-tint); color: var(--emerald); }
+  [data-theme="dark"] .b-emerald { color: #9AE6C7; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+
+  /* Forms */
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+  .field input, .field select, .field textarea {
+    padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+  }
+  .dropzone {
+    display: block;
+    border: 2px dashed var(--border); border-radius: 10px; padding: 22px; text-align: center;
+    background: var(--surface-2); cursor: pointer; transition: 0.15s;
+  }
+  .dropzone:hover { border-color: var(--emerald); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q { font-weight: 600; font-size: 14.5px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-a { font-size: 13.5px; color: var(--text-muted); margin-top: 8px; display: none; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(4,24,15,0.58); z-index: 60;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
+  .toast {
+    background: var(--emerald-deep); color: #F4F8F6; padding: 11px 16px; border-radius: 8px;
+    font-size: 13.5px; box-shadow: var(--shadow); border-left: 4px solid #D4AE4B; max-width: 340px;
+  }
+  .bar-row { display: grid; grid-template-columns: 145px 1fr 50px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 13px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--emerald); border-radius: 5px; }
+  .footer {
+    border-top: 1px solid var(--border); padding: 26px 20px; background: var(--surface);
+    color: var(--text-muted); font-size: 13px;
+  }
+  .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding: 30px 24px; }
+    .hero h1 { font-size: 25px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .stepper { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-3, .form-grid { grid-template-columns: 1fr; }
+    .nav-links { overflow-x: auto; }
+    .nav-inner { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+  }
+  @media print {
+    .navbar, .toast-wrap, .no-print { display: none !important; }
+    .view { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3L4 8v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V8l-8-5z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <span>WAQAF-LENS</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')">Beranda</button>
+      <button class="nav-btn" data-view="scoring" onclick="switchView('scoring')">Skoring UMKM</button>
+      <button class="nav-btn" data-view="ledger" onclick="switchView('ledger')">Portofolio CWLD</button>
+      <button class="nav-btn" data-view="audit" onclick="switchView('audit')">Audit Wakif</button>
+      <button class="nav-btn" data-view="simulator" onclick="switchView('simulator')">Simulasi CWLD</button>
+    </nav>
+
+    <div class="nav-actions">
+      <select id="roleSwitch" class="role-pill" aria-label="Peran akses" onchange="onRoleChange()">
+        <option value="nazhir">Nazhir / BPRS</option>
+        <option value="wakif">Wakif Publik</option>
+      </select>
+      <button class="icon-btn" onclick="toggleTheme()" title="Ganti tema terang atau gelap" aria-label="Ganti tema">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="btn-primary" onclick="openAddModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Catat / Unggah
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- VIEW 1: CLEAN LANDING PAGE -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div>
+        <span class="hero-kicker">Wakaf Uang Produktif &bull; Klaster Kuliner Kota Bandung</span>
+        <h1>Transparansi Penyaluran Imbal Hasil CWLD untuk UMKM Kuliner Tanpa Agunan</h1>
+        <p>WAQAF-LENS menghubungkan dana imbal hasil <em>Cash Waqf Linked Deposit</em> (CWLD) dengan seleksi arus kas harian yang dapat dijelaskan, gerbang kepatuhan halal, serta buku besar dampak terverifikasi hash integritas SHA-256 bagi wakif.</p>
+        <div class="hero-ctas">
+          <button class="btn-hero-gold" onclick="switchView('scoring')">Mulai Skoring Arus Kas</button>
+          <button class="btn-hero-ghost" onclick="switchView('audit')">Lihat Audit Dampak Wakif</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Ringkasan Tata Kelola Syariah</div>
+        <div class="hc-row"><span>Pokok Wakaf CWLD</span><span class="hc-val">Utuh 100%</span></div>
+        <div class="hc-row"><span>Batas Hak Kelola Nazhir</span><span class="hc-val">&le; 10% Hasil Bersih</span></div>
+        <div class="hc-row"><span>Skema Inkubasi Awal</span><span class="hc-val">Qardhul Hasan (0% Bunga)</span></div>
+        <div class="hc-row"><span>Skema Graduasi Usaha</span><span class="hc-val">Murabahah / Mudharabah</span></div>
+        <div class="hc-row"><span>Integritas Catatan</span><span class="hc-val">Append-Only SHA-256</span></div>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="homeKpis"></div>
+
+    <div style="margin-bottom:10px;">
+      <h2 class="sec-title">Alur Kerja Wakaf Produktif Empat Tahap</h2>
+      <p class="sec-sub">Seluruh transaksi baru di Portofolio CWLD memperbarui metrik beranda, grafik dampak, dan rantai hash audit secara otomatis.</p>
+    </div>
+    <div class="stepper">
+      <div class="step-box">
+        <div class="step-num">1</div>
+        <h3>Penempatan CWLD</h3>
+        <p>Wakif menempatkan wakaf uang pada LKS-PWU atau BPRS mitra; pokok dana tetap utuh sesuai UU No. 41 Tahun 2004.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">2</div>
+        <h3>Gerbang Syariah & Skoring</h3>
+        <p>Sistem memeriksa status halal, bebas tunggakan aktif, dan kelengkapan kas harian sebelum menghitung skor 0&ndash;100.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">3</div>
+        <h3>Inkubasi ke Graduasi</h3>
+        <p>Penerima manfaat memperoleh modal kerja <em>Qardhul Hasan</em> selama 6 bulan hingga naik kelas ke <em>Murabahah</em>.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">4</div>
+        <h3>Audit Dampak Wakif</h3>
+        <p>Setiap pencairan, pengembalian, dan koreksi dicatat secara <em>append-only</em> dengan hash SHA-256 tanpa membuka data pribadi.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h2 class="sec-title" style="font-size:17px;">Pertanyaan Umum (FAQ)</h2></div>
+        <div class="faq-item open">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Apakah pokok wakaf uang dapat berkurang akibat gagal bayar UMKM? <span>+</span></div>
+          <div class="faq-a">Tidak. Pokok wakaf disimpan pada deposito syariah CWLD di LKS-PWU/BPRS. Hanya imbal hasil bersih (dikurangi hak kelola nazhir maksimal 10%) yang disalurkan untuk pembiayaan bergulir <em>Qardhul Hasan</em>.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Apakah skor mesin menggantikan keputusan Dewan Pengawas Syariah? <span>+</span></div>
+          <div class="faq-a">Tidak. Rekomendasi mesin selalu berlabel <em>System-Validated</em>, sedangkan pengesahan kepatuhan syariah formal tetap berada pada Dewan Pengawas Syariah (<em>Shariah-Board-Audited</em>).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Apa perbedaan hash SHA-256 dengan tanda tangan digital? <span>+</span></div>
+          <div class="faq-a">SHA-256 berfungsi sebagai sidik jari integritas (<em>checksum</em>) untuk mendeteksi perubahan catatan secara tidak sah, bukan tanda tangan digital asimetris seperti Ed25519/ECDSA yang mengautentikasi identitas penanda tangan.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 class="sec-title" style="font-size:17px;">Sebaran Klaster Kuliner Kota Bandung</h2></div>
+        <p class="sec-sub" style="margin-bottom:12px;">Distribusi penerima manfaat aktif pada portofolio saat ini per kecamatan.</p>
+        <div id="homeDistrictBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: SKORING UMKM & REAL CSV UPLOAD -->
+  <section id="view-scoring" class="view">
+    <h2 class="sec-title">Skoring Kelayakan Arus Kas & Unggah Rekap CSV</h2>
+    <p class="sec-sub">Unggah berkas CSV transaksi harian QRIS/kas usaha atau gunakan contoh templat untuk menguji gerbang syariah keras serta rincian skor WAQAF-LENS secara langsung.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3 style="font-size:16px;">Unggah Berkas CSV Arus Kas Harian</h3>
+          <button class="btn-secondary btn-sm" onclick="downloadCsvTemplate()">Unduh Templat CSV</button>
+        </div>
+        <label class="dropzone" for="csvInput">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="1.8" style="margin-bottom:8px;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <div style="font-weight:600; margin-bottom:4px;">Klik untuk memilih berkas CSV harian</div>
+          <div style="font-size:12.5px; color:var(--text-muted);">Kolom: <span class="mono">tanggal,omzet_harian,transaksi_qris,pengeluaran_bahan,lengkap</span></div>
+          <input type="file" id="csvInput" accept=".csv" style="display:none;" onchange="handleCsvUpload(event)">
+        </label>
+
+        <div style="margin-top:16px;" class="form-grid">
+          <div class="field"><label>Nama Usaha Kuliner</label><input id="scName" value="Warung Nasi Liwet Cihampelas"></div>
+          <div class="field"><label>Kecamatan Kota Bandung</label>
+            <select id="scDistrict">
+              <option>Coblong</option><option>Cicendo</option><option>Regol</option><option>Sukajadi</option>
+              <option>Antapani</option><option>Buahbatu</option><option>Bandung Wetan</option><option>Cibeunying Kidul</option>
+            </select>
+          </div>
+          <div class="field"><label>Status Sertifikasi Halal (BPJPH)</label>
+            <select id="scHalal">
+              <option value="tersertifikasi">Tersertifikasi Halal</option>
+              <option value="proses">Dalam Proses SiHalal</option>
+              <option value="belum">Belum Memenuhi / Non-Halal</option>
+            </select>
+          </div>
+          <div class="field"><label>Tunggakan Aktif / Macet</label>
+            <select id="scArrears">
+              <option value="tidak">Tidak Ada Tunggakan</option>
+              <option value="ya">Memiliki Tunggakan Macet</option>
+            </select>
+          </div>
+          <div class="field"><label>Skema Bobot Penilaian</label>
+            <select id="scScheme" onchange="recomputeScorePreview()">
+              <option value="designed">Rancangan WAQAF-LENS (Seimbang)</option>
+              <option value="equal">Merata (25% tiap pilar)</option>
+              <option value="cashflow">Fokus Arus Kas (50% kas)</option>
+            </select>
+          </div>
+          <div class="field"><label>Lama Usaha (Bulan)</label><input id="scMonths" type="number" min="1" value="18" oninput="recomputeScorePreview()"></div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="loadSampleCsv()">Muat Data Contoh 30 Hari</button>
+          <button class="btn-primary" onclick="saveScoredToLedger()">Simpan ke Portofolio CWLD</button>
+        </div>
+      </div>
+
+      <div class="card" id="scoreResultCard">
+        <div class="card-head">
+          <h3 style="font-size:16px;">Kartu Skor Terjelaskan</h3>
+          <span class="badge b-emerald" id="scGateBadge">Siap Dinilai</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px;">
+          <div style="font-size:42px; font-weight:700; color:var(--emerald);" id="scTotalVal">&mdash;</div>
+          <div>
+            <div style="font-weight:700;" id="scTierText">Unggah CSV atau muat contoh</div>
+            <div style="font-size:12.5px; color:var(--text-muted);" id="scPlafonText">Rekomendasi plafon tampil di sini</div>
+          </div>
+        </div>
+        <div id="scGateDetails" style="margin-bottom:14px;"></div>
+        <div id="scFactorBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: FULL CRUD PORTOFOLIO CWLD -->
+  <section id="view-ledger" class="view">
+    <div class="card-head">
+      <div>
+        <h2 class="sec-title">Portofolio Penerima Manfaat (CWLD)</h2>
+        <p class="sec-sub" style="margin-bottom:0;">Pencatatan <em>append-only</em>: perubahan status menggunakan rekaman baru atau tanda <span class="mono">AMEND/VOID</span> tanpa menghapus riwayat audit.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary btn-sm" onclick="exportCsv()">Ekspor CSV</button>
+        <button class="btn-secondary btn-sm" onclick="resetDemoData()">Reset Data Contoh</button>
+        <button class="btn-primary btn-sm" onclick="openAddModal()">+ Tambah UMKM</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+        <input id="searchInput" placeholder="Cari nama usaha atau kode..." oninput="renderLedger()" style="padding:8px 11px; border:1px solid var(--border); border-radius:6px; background:var(--surface); min-width:220px;">
+        <select id="districtFilter" onchange="renderLedger()" style="padding:8px 11px; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <option value="ALL">Semua Kecamatan</option>
+          <option>Coblong</option><option>Cicendo</option><option>Regol</option><option>Sukajadi</option>
+          <option>Antapani</option><option>Buahbatu</option><option>Bandung Wetan</option><option>Cibeunying Kidul</option>
+        </select>
+        <select id="statusFilter" onchange="renderLedger()" style="padding:8px 11px; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <option value="ALL">Semua Status Audit</option>
+          <option value="Shariah-Board-Audited">Shariah-Board-Audited</option>
+          <option value="System-Validated">System-Validated</option>
+          <option value="VOID">VOID</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Usaha Kuliner</th>
+              <th>Kecamatan</th>
+              <th>Akad</th>
+              <th>Plafon (Rp)</th>
+              <th>Skor</th>
+              <th>Halal</th>
+              <th>Status Verifikasi</th>
+              <th class="no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: AUDIT WAKIF & HASH CHAIN -->
+  <section id="view-audit" class="view">
+    <div class="card-head">
+      <div>
+        <h2 class="sec-title">Audit Dampak Wakif & Integritas Buku Besar</h2>
+        <p class="sec-sub" style="margin-bottom:0;">Data pribadi pelaku usaha disamarkan (UU PDP No. 27/2022). Rantai hash SHA-256 memverifikasi keutuhan catatan secara terbuka.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary btn-sm" onclick="verifyHashChain()">Uji Integritas Rantai Hash</button>
+        <button class="btn-secondary btn-sm" onclick="exportJsonAudit()">Ekspor Bundel JSON</button>
+        <button class="btn-primary btn-sm" onclick="window.print()">Cetak Kartu Audit</button>
+      </div>
+    </div>
+
+    <div class="grid-3" id="auditSummaryCards"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:15.5px; margin-bottom:12px;">Distribusi Akad & Status Audit</h3>
+        <div id="auditAkadBars"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15.5px; margin-bottom:12px;">Status Root Hash Eksternal</h3>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:10px;">
+          SHA-256 bertindak sebagai <em>checksum</em> integritas berantai. Pembandingan terhadap <em>root anchor</em> eksternal mendeteksi upaya penulisan ulang seluruh rantai lokal.
+        </p>
+        <div style="padding:12px; background:var(--surface-2); border-radius:8px; margin-bottom:10px;">
+          <div style="font-size:12px; color:var(--text-muted);">Root Hash Terkini</div>
+          <div class="mono" id="rootHashText" style="word-break:break-all; margin-top:4px;">Menghitung...</div>
+        </div>
+        <span class="badge b-ok" id="chainVerifyBadge">Rantai Belum Diuji</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15.5px; margin-bottom:12px;">Log Transaksi Append-Only (Terkini)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Waktu</th><th>Tipe</th><th>Kode Entitas</th><th>Nominal</th><th>Prev Hash</th><th>Hash SHA-256</th></tr>
+          </thead>
+          <tbody id="auditLogBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: SIMULASI CWLD -->
+  <section id="view-simulator" class="view">
+    <h2 class="sec-title">Simulasi Imbal Hasil CWLD & Kapasitas Pembiayaan UMKM</h2>
+    <p class="sec-sub">Memisahkan dana pokok wakaf (tetap utuh 100%) dari imbal hasil bersih sesuai Pasal 12 UU No. 41 Tahun 2004 (hak kelola nazhir maksimal 10%).</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:15.5px; margin-bottom:14px;">Parameter Simulasi</h3>
+        <div class="form-grid">
+          <div class="field"><label>Dana Pokok CWLD (Rp)</label><input id="simCorpus" type="number" step="100000000" value="1000000000" oninput="runSimulator()"></div>
+          <div class="field"><label>Imbal Hasil Bersih (% / thn)</label>
+            <select id="simRate" onchange="runSimulator()">
+              <option value="0.045">Konservatif (4,5% / thn)</option>
+              <option value="0.055" selected>Dasar / Baseline (5,5% / thn)</option>
+              <option value="0.065">Optimis (6,5% / thn)</option>
+            </select>
+          </div>
+          <div class="field"><label>Plafon per UMKM (Rp / 6 bln)</label><input id="simTicket" type="number" step="500000" value="2500000" oninput="runSimulator()"></div>
+          <div class="field"><label>Asumsi NPF / Gagal Bayar (%)</label>
+            <select id="simNpf" onchange="runSimulator()">
+              <option value="0.02">Rendah (2%)</option>
+              <option value="0.05" selected>Moderat (5%)</option>
+              <option value="0.10">Stres Tinggi (10%)</option>
+            </select>
+          </div>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:14px;">
+          Catatan <em>ceteris paribus</em>: Biaya operasional infrastruktur web dan pendampingan (UMK Kota Bandung 2026: Rp4.737.678/bln) menggunakan skema <em>cost-sharing</em> BPRS mitra & CSR/KDEKS Jawa Barat sehingga biaya bagi UMKM tetap Rp0.
+        </p>
+      </div>
+      <div class="card" id="simOutputCard"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong>WAQAF-LENS</strong> &mdash; Prototipe riset kolaboratif Informatika (President University) &amp; Ekonomi Islam (Universitas Padjadjaran) untuk IYIEC 2027.
+    </div>
+    <div>
+      Acuan regulasi: UU No. 41/2004, Pedoman CWLD OJK&ndash;BWI&ndash;Kemenag (2024), PP No. 42/2024, UU PDP No. 27/2022. Data contoh berstatus simulasi lokal.
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL TAMBAH / EDIT / DETAIL -->
+<div class="modal-backdrop" id="entryModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle" style="font-size:17px;">Tambah Penerima Manfaat UMKM</h3>
+      <button class="icon-btn" onclick="closeModal()" aria-label="Tutup">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const STORAGE_KEY = "waqaf_lens_state_v1";
+const INITIAL_RECORDS = [
+  { id: "WL-BDG-001", name: "Seblak Teh Rani Coblong", district: "Coblong", akad: "Qardhul Hasan", plafon: 2500000, score: 82, halal: "Tersertifikasi", status: "Shariah-Board-Audited", repaid: true, monthlySales: 14500000, cashDays: 28, active: true, hash: "", prevHash: "00000000", type: "CREATE", ts: "2026-12-20 09:15" },
+  { id: "WL-BDG-002", name: "Nasi Tutug Oncom Regol", district: "Regol", akad: "Murabahah", plafon: 5000000, score: 88, halal: "Tersertifikasi", status: "Shariah-Board-Audited", repaid: true, monthlySales: 26000000, cashDays: 29, active: true, hash: "", prevHash: "", type: "CREATE", ts: "2026-12-21 10:40" },
+  { id: "WL-BDG-003", name: "Batagor Mang Ujang Cicendo", district: "Cicendo", akad: "Qardhul Hasan", plafon: 2500000, score: 76, halal: "Dalam Proses", status: "System-Validated", repaid: true, monthlySales: 11200000, cashDays: 25, active: true, hash: "", prevHash: "", type: "CREATE", ts: "2026-12-22 14:12" },
+  { id: "WL-BDG-004", name: "Kue Balok Sukajadi Jaya", district: "Sukajadi", akad: "Murabahah", plafon: 4500000, score: 85, halal: "Tersertifikasi", status: "Shariah-Board-Audited", repaid: true, monthlySales: 22400000, cashDays: 27, active: true, hash: "", prevHash: "", type: "CREATE", ts: "2026-12-23 11:05" },
+  { id: "WL-BDG-005", name: "Dimsum Halimah Antapani", district: "Antapani", akad: "Qardhul Hasan", plafon: 2000000, score: 71, halal: "Dalam Proses", status: "System-Validated", repaid: false, monthlySales: 8600000, cashDays: 24, active: true, hash: "", prevHash: "", type: "CREATE", ts: "2026-12-24 16:30" },
+  { id: "WL-BDG-006", name: "Soto Bandung Buahbatu", district: "Buahbatu", akad: "Qardhul Hasan", plafon: 3000000, score: 79, halal: "Tersertifikasi", status: "Shariah-Board-Audited", repaid: true, monthlySales: 16800000, cashDays: 26, active: true, hash: "", prevHash: "", type: "CREATE", ts: "2026-12-26 08:50" },
+  { id: "WL-BDG-007", name: "Sate Maranggi Dipatiukur", district: "Coblong", akad: "Murabahah", plafon: 6000000, score: 91, halal: "Tersertifikasi", status: "Shariah-Board-Audited", repaid: true, monthlySales: 31500000, cashDays: 30, active: true, hash: "", prevHash: "", type: "CREATE", ts: "2026-12-27 13:20" },
+  { id: "WL-BDG-008", name: "Martabak Mini Cibeunying", district: "Cibeunying Kidul", akad: "Qardhul Hasan", plafon: 2000000, score: 74, halal: "Dalam Proses", status: "System-Validated", repaid: true, monthlySales: 9800000, cashDays: 23, active: true, hash: "", prevHash: "", type: "CREATE", ts: "2026-12-28 09:05" }
+];
+
+let state = { records: [], log: [], anchorRoot: "", csvRows: [] };
+let lastScored = null;
+
+function fmtRp(n) { return "Rp" + Math.round(n || 0).toLocaleString("id-ID"); }
+function nowStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0") + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+function toast(msg) {
+  const el = document.createElement("div");
+  el.className = "toast"; el.textContent = msg;
+  document.getElementById("toastWrap").appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+async function sha256(str) {
+  if (window.crypto && crypto.subtle) {
+    const buf = new TextEncoder().encode(str);
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16).padStart(8, "0").repeat(8);
+}
+
+async function rebuildHashes() {
+  let prev = "0".repeat(16);
+  for (const r of state.records) {
+    r.prevHash = prev;
+    r.hash = (await sha256(`${r.prevHash}|${r.id}|${r.name}|${r.akad}|${r.plafon}|${r.score}|${r.status}|${r.type}|${r.ts}`)).slice(0, 16);
+    prev = r.hash;
+  }
+  state.anchorRoot = prev;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+async function initState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try { state = JSON.parse(saved); } catch {}
+  }
+  if (!state.records || state.records.length === 0) {
+    state.records = JSON.parse(JSON.stringify(INITIAL_RECORDS));
+    await rebuildHashes();
+  }
+  renderAll();
+  loadSampleCsv(true);
+  runSimulator();
+}
+
+function switchView(v) {
+  document.querySelectorAll(".view").forEach(s => s.classList.remove("active"));
+  document.getElementById("view-" + v).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+}
+function onRoleChange() {
+  const role = document.getElementById("roleSwitch").value;
+  toast(role === "wakif" ? "Mode Wakif Publik aktif: fokus pada transparansi & audit." : "Mode Nazhir / BPRS aktif: akses penuh pencatatan.");
+  renderLedger();
+}
+
+function renderAll() {
+  renderHome();
+  renderLedger();
+  renderAudit();
+}
+
+function renderHome() {
+  const active = state.records.filter(r => r.type !== "VOID" && r.active);
+  const totalPlafon = active.reduce((s, r) => s + Number(r.plafon || 0), 0);
+  const paidCount = active.filter(r => r.repaid).length;
+  const repaidRate = active.length ? Math.round((paidCount / active.length) * 100) : 0;
+  const halalRate = active.length ? Math.round((active.filter(r => r.halal === "Tersertifikasi").length / active.length) * 100) : 0;
+
+  document.getElementById("homeKpis").innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">Dana CWLD Aktif (Pilot)</div><div class="kpi-value">Rp1,00 M</div><div class="kpi-sub">Pokok utuh 100% di LKS-PWU</div></div>
+    <div class="kpi-card"><div class="kpi-label">Total Penyaluran UMKM</div><div class="kpi-value">${fmtRp(totalPlafon)}</div><div class="kpi-sub">${active.length} unit aktif terpantau</div></div>
+    <div class="kpi-card"><div class="kpi-label">Rasio Kelancaran Kembali</div><div class="kpi-value">${repaidRate}%</div><div class="kpi-sub">${paidCount} dari ${active.length} lancar siklus</div></div>
+    <div class="kpi-card"><div class="kpi-label">Kepatuhan Halal Penuh</div><div class="kpi-value">${halalRate}%</div><div class="kpi-sub">Tersertifikasi BPJPH</div></div>
+  `;
+
+  const counts = {};
+  active.forEach(r => counts[r.district] = (counts[r.district] || 0) + 1);
+  const max = Math.max(1, ...Object.values(counts));
+  document.getElementById("homeDistrictBars").innerHTML = Object.entries(counts)
+    .sort((a,b) => b[1]-a[1])
+    .map(([d, c]) => `<div class="bar-row"><span>${d}</span><div class="bar-track"><div class="bar-fill" style="width:${(c/max)*100}%"></div></div><span style="text-align:right;font-weight:600;">${c} unit</span></div>`).join("");
+}
+
+function renderLedger() {
+  const q = (document.getElementById("searchInput").value || "").toLowerCase();
+  const df = document.getElementById("districtFilter").value;
+  const sf = document.getElementById("statusFilter").value;
+  const role = document.getElementById("roleSwitch").value;
+
+  const rows = state.records.filter(r => {
+    if (q && !(r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q))) return false;
+    if (df !== "ALL" && r.district !== df) return false;
+    if (sf === "VOID" && r.type !== "VOID") return false;
+    if (sf !== "ALL" && sf !== "VOID" && (r.status !== sf || r.type === "VOID")) return false;
+    return true;
+  });
+
+  document.getElementById("ledgerBody").innerHTML = rows.map(r => {
+    const stBadge = r.type === "VOID" ? `<span class="badge b-danger">VOID</span>`
+      : r.status === "Shariah-Board-Audited" ? `<span class="badge b-ok">Shariah-Board-Audited</span>`
+      : `<span class="badge b-warn">System-Validated</span>`;
+    const halalBadge = r.halal === "Tersertifikasi" ? `<span class="badge b-ok">Tersertifikasi</span>` : `<span class="badge b-gold">${r.halal}</span>`;
+    return `<tr style="${r.type==='VOID'?'opacity:0.55;text-decoration:line-through;':''}">
+      <td class="mono">${r.id}</td>
+      <td><strong>${role === "wakif" ? maskName(r.name) : r.name}</strong></td>
+      <td>${r.district}</td>
+      <td>${r.akad}</td>
+      <td>${fmtRp(r.plafon)}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${halalBadge}</td>
+      <td>${stBadge}</td>
+      <td class="no-print" style="white-space:nowrap;">
+        <button class="btn-secondary btn-sm" onclick="openDetail('${r.id}')">Detail</button>
+        ${role === "nazhir" && r.type !== "VOID" ? `<button class="btn-secondary btn-sm" onclick="toggleAuditStatus('${r.id}')">Ubah</button> <button class="btn-danger" onclick="voidRecord('${r.id}')">VOID</button>` : ""}
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+function maskName(name) {
+  const parts = name.split(" ");
+  return parts[0] + " " + parts.slice(1).map(p => p[0] + "***").join(" ");
+}
+
+function renderAudit() {
+  const active = state.records.filter(r => r.type !== "VOID");
+  const audited = active.filter(r => r.status === "Shariah-Board-Audited").length;
+  const sysOnly = active.filter(r => r.status === "System-Validated").length;
+  const voidCnt = state.records.filter(r => r.type === "VOID").length;
+
+  document.getElementById("auditSummaryCards").innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">Shariah-Board-Audited</div><div class="kpi-value">${audited}</div><div class="kpi-sub">Disahkan DPS / Nazhir</div></div>
+    <div class="kpi-card"><div class="kpi-label">System-Validated</div><div class="kpi-value">${sysOnly}</div><div class="kpi-sub">Lolos verifikasi mesin</div></div>
+    <div class="kpi-card"><div class="kpi-label">Rekaman VOID / Koreksi</div><div class="kpi-value">${voidCnt}</div><div class="kpi-sub">Jejak audit tetap utuh</div></div>
+  `;
+
+  const byAkad = {};
+  active.forEach(r => byAkad[r.akad] = (byAkad[r.akad] || 0) + Number(r.plafon || 0));
+  const maxA = Math.max(1, ...Object.values(byAkad));
+  document.getElementById("auditAkadBars").innerHTML = Object.entries(byAkad)
+    .map(([a, val]) => `<div class="bar-row"><span>${a}</span><div class="bar-track"><div class="bar-fill" style="width:${(val/maxA)*100}%"></div></div><span style="text-align:right;font-weight:600;white-space:nowrap;">${Math.round(val/1e6)} jt</span></div>`).join("");
+
+  document.getElementById("rootHashText").textContent = state.anchorRoot;
+  document.getElementById("auditLogBody").innerHTML = state.records.slice().reverse().slice(0, 10).map((r, i) => `
+    <tr>
+      <td>${state.records.length - i}</td>
+      <td class="mono">${r.ts}</td>
+      <td><span class="badge ${r.type==='VOID'?'b-danger':'b-emerald'}">${r.type}</span></td>
+      <td class="mono">${r.id}</td>
+      <td>${fmtRp(r.plafon)}</td>
+      <td class="mono">${r.prevHash.slice(0,10)}...</td>
+      <td class="mono">${r.hash.slice(0,12)}...</td>
+    </tr>
+  `).join("");
+}
+
+async function verifyHashChain() {
+  let prev = "0".repeat(16), ok = true;
+  for (const r of state.records) {
+    const expect = (await sha256(`${prev}|${r.id}|${r.name}|${r.akad}|${r.plafon}|${r.score}|${r.status}|${r.type}|${r.ts}`)).slice(0, 16);
+    if (expect !== r.hash || r.prevHash !== prev) { ok = false; break; }
+    prev = r.hash;
+  }
+  const b = document.getElementById("chainVerifyBadge");
+  b.className = "badge " + (ok ? "b-ok" : "b-danger");
+  b.textContent = ok ? "Integritas Cocok 100% (" + state.records.length + " blok)" : "ANCHOR_MISMATCH Terdeteksi";
+  toast(ok ? "Seluruh rantai hash SHA-256 terverifikasi utuh." : "Peringatan: ditemukan ketidaksesuaian hash!");
+}
+
+/* CSV Scoring */
+function downloadCsvTemplate() {
+  const rows = ["tanggal,omzet_harian,transaksi_qris,pengeluaran_bahan,lengkap"];
+  for (let i = 1; i <= 30; i++) {
+    rows.push(`2026-12-${String(i).padStart(2,"0")},${420000 + (i%5)*65000},${12 + (i%6)*3},${210000 + (i%4)*25000},1`);
+  }
+  downloadBlob(rows.join("\n"), "templat_arus_kas_qris_waqaflens.csv", "text/csv");
+  toast("Templat CSV harian berhasil diunduh.");
+}
+function loadSampleCsv(silent) {
+  state.csvRows = [];
+  for (let i = 1; i <= 30; i++) {
+    state.csvRows.push({
+      omzet: 420000 + (i % 5) * 70000,
+      qris: 14 + (i % 6) * 3,
+      biaya: 215000 + (i % 4) * 28000,
+      lengkap: i % 15 === 0 ? 0 : 1
+    });
+  }
+  recomputeScorePreview();
+  if (!silent) toast("Data contoh 30 hari berhasil dimuat dan dinilai.");
+}
+function handleCsvUpload(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const lines = e.target.result.trim().split(/\r?\n/).slice(1);
+    const parsed = [];
+    for (const ln of lines) {
+      const cols = ln.split(",");
+      if (cols.length >= 4) {
+        parsed.push({ omzet: Number(cols[1]) || 0, qris: Number(cols[2]) || 0, biaya: Number(cols[3]) || 0, lengkap: cols[4] !== undefined ? Number(cols[4]) : 1 });
+      }
+    }
+    if (!parsed.length) { toast("Format CSV tidak valid."); return; }
+    state.csvRows = parsed;
+    recomputeScorePreview();
+    toast(`Berkas ${file.name} (${parsed.length} hari) berhasil diproses.`);
+  };
+  reader.readAsText(file);
+}
+
+function recomputeScorePreview() {
+  if (!state.csvRows || !state.csvRows.length) return;
+  const halal = document.getElementById("scHalal").value;
+  const arrears = document.getElementById("scArrears").value;
+  const months = Number(document.getElementById("scMonths").value) || 1;
+  const scheme = document.getElementById("scScheme").value;
+
+  const completePct = state.csvRows.filter(r => r.lengkap === 1).length / state.csvRows.length;
+  const meanSales = state.csvRows.reduce((s, r) => s + r.omzet, 0) / state.csvRows.length;
+  const meanCost = state.csvRows.reduce((s, r) => s + r.biaya, 0) / state.csvRows.length;
+  const meanQris = state.csvRows.reduce((s, r) => s + r.qris, 0) / state.csvRows.length;
+  const margin = meanSales > 0 ? Math.max(0, (meanSales - meanCost) / meanSales) : 0;
+  const stdSales = Math.sqrt(state.csvRows.reduce((s, r) => s + Math.pow(r.omzet - meanSales, 2), 0) / state.csvRows.length);
+  const cv = meanSales > 0 ? stdSales / meanSales : 1;
+
+  const gHalal = halal !== "belum";
+  const gNoArrears = arrears === "tidak";
+  const gComplete = completePct >= 0.75;
+  const gatePass = gHalal && gNoArrears && gComplete;
+
+  const sCash = Math.min(100, Math.round((margin / 0.55) * 100));
+  const sStab = Math.min(100, Math.max(20, Math.round((1 - Math.min(cv, 0.8)) * 100)));
+  const sDigital = Math.min(100, Math.round((meanQris / 25) * 100));
+  const sHist = Math.min(100, Math.round((months / 24) * 100));
+
+  const weights = scheme === "equal" ? [0.25,0.25,0.25,0.25] : scheme === "cashflow" ? [0.50,0.20,0.15,0.15] : [0.35,0.25,0.25,0.15];
+  const score = Math.round(sCash*weights[0] + sStab*weights[1] + sDigital*weights[2] + sHist*weights[3]);
+  const akad = !gatePass ? "Tertolak Gerbang" : score >= 80 ? "Murabahah (Graduasi)" : "Qardhul Hasan (Inkubasi)";
+  const plafon = !gatePass ? 0 : score >= 80 ? 5000000 : 2500000;
+
+  lastScored = { name: document.getElementById("scName").value, district: document.getElementById("scDistrict").value, halal: halal === "tersertifikasi" ? "Tersertifikasi" : halal === "proses" ? "Dalam Proses" : "Belum Halal", score, akad, plafon, monthlySales: Math.round(meanSales * 30), cashDays: state.csvRows.filter(r => r.lengkap===1).length, gatePass };
+
+  document.getElementById("scGateBadge").className = "badge " + (gatePass ? "b-ok" : "b-danger");
+  document.getElementById("scGateBadge").textContent = gatePass ? "Lolos Gerbang Syariah" : "Tertolak Gerbang Keras";
+  document.getElementById("scTotalVal").textContent = gatePass ? score : "0";
+  document.getElementById("scTierText").textContent = akad;
+  document.getElementById("scPlafonText").textContent = gatePass ? `Rekomendasi plafon: ${fmtRp(plafon)} / 6 bulan (System-Validated)` : "Tidak lanjut ke skoring karena gagal syarat wajib syariah.";
+
+  document.getElementById("scGateDetails").innerHTML = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <span class="badge ${gHalal?'b-ok':'b-danger'}">${gHalal?'✓':'×'} Usaha Halal</span>
+      <span class="badge ${gNoArrears?'b-ok':'b-danger'}">${gNoArrears?'✓':'×'} Nihil Tunggakan</span>
+      <span class="badge ${gComplete?'b-ok':'b-danger'}">${gComplete?'✓':'×'} Kelengkapan ${Math.round(completePct*100)}%</span>
+    </div>
+  `;
+  document.getElementById("scFactorBars").innerHTML = [
+    ["Surplus Kas Harian", sCash, Math.round(weights[0]*100)],
+    ["Stabilitas Omzet", sStab, Math.round(weights[1]*100)],
+    ["Aktivitas QRIS", sDigital, Math.round(weights[2]*100)],
+    ["Ketahanan Usaha", sHist, Math.round(weights[3]*100)],
+  ].map(([l,v,w]) => `<div class="bar-row"><span>${l} (${w}%)</span><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div><span style="text-align:right;font-weight:600;">${v}</span></div>`).join("");
+}
+
+async function saveScoredToLedger() {
+  if (!lastScored || !lastScored.gatePass) { toast("Hanya pengajuan lolos gerbang syariah yang dapat disimpan."); return; }
+  const id = "WL-BDG-" + String(state.records.length + 1).padStart(3, "0");
+  state.records.push({
+    id, name: lastScored.name, district: lastScored.district, akad: lastScored.akad.split(" ")[0],
+    plafon: lastScored.plafon, score: lastScored.score, halal: lastScored.halal,
+    status: "System-Validated", repaid: true, monthlySales: lastScored.monthlySales,
+    cashDays: lastScored.cashDays, active: true, hash: "", prevHash: "", type: "CREATE", ts: nowStr()
+  });
+  await rebuildHashes();
+  renderAll();
+  toast(`${lastScored.name} disimpan ke Portofolio CWLD (${id}).`);
+  switchView("ledger");
+}
+
+/* Modal CRUD */
+function openAddModal() {
+  document.getElementById("modalTitle").textContent = "Catat Penerima Manfaat UMKM Baru";
+  document.getElementById("modalBody").innerHTML = `
+    <div class="form-grid">
+      <div class="field"><label>Nama Usaha</label><input id="mName" placeholder="Mis. Bubur Ayam Dago"></div>
+      <div class="field"><label>Kecamatan Bandung</label><select id="mDist"><option>Coblong</option><option>Cicendo</option><option>Regol</option><option>Sukajadi</option><option>Antapani</option><option>Buahbatu</option><option>Bandung Wetan</option><option>Cibeunying Kidul</option></select></div>
+      <div class="field"><label>Akad Pembiayaan</label><select id="mAkad"><option>Qardhul Hasan</option><option>Murabahah</option><option>Mudharabah</option></select></div>
+      <div class="field"><label>Plafon (Rp)</label><input id="mPlafon" type="number" value="2500000" step="500000"></div>
+      <div class="field"><label>Skor Kelayakan (0-100)</label><input id="mScore" type="number" value="80" min="0" max="100"></div>
+      <div class="field"><label>Status Halal</label><select id="mHalal"><option>Tersertifikasi</option><option>Dalam Proses</option></select></div>
+    </div>
+    <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn-secondary" onclick="closeModal()">Batal</button>
+      <button class="btn-primary" onclick="submitAddModal()">Simpan Rekaman</button>
+    </div>
+  `;
+  document.getElementById("entryModal").classList.add("open");
+}
+async function submitAddModal() {
+  const name = (document.getElementById("mName").value || "").trim();
+  if (!name) { toast("Nama usaha wajib diisi."); return; }
+  const id = "WL-BDG-" + String(state.records.length + 1).padStart(3, "0");
+  state.records.push({
+    id, name, district: document.getElementById("mDist").value, akad: document.getElementById("mAkad").value,
+    plafon: Number(document.getElementById("mPlafon").value) || 2500000, score: Number(document.getElementById("mScore").value) || 75,
+    halal: document.getElementById("mHalal").value, status: "System-Validated", repaid: true,
+    monthlySales: 12000000, cashDays: 26, active: true, hash: "", prevHash: "", type: "CREATE", ts: nowStr()
+  });
+  await rebuildHashes(); renderAll(); closeModal();
+  toast(`Berhasil menambahkan ${name} & memperbarui root hash SHA-256.`);
+}
+function openDetail(id) {
+  const r = state.records.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById("modalTitle").textContent = "Detail Kartu Audit — " + r.id;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13.5px; margin-bottom:14px;">
+      <div><strong>Usaha:</strong> ${r.name}</div><div><strong>Kecamatan:</strong> ${r.district}</div>
+      <div><strong>Akad:</strong> ${r.akad}</div><div><strong>Plafon:</strong> ${fmtRp(r.plafon)}</div>
+      <div><strong>Skor WAQAF-LENS:</strong> ${r.score}/100</div><div><strong>Status Halal:</strong> ${r.halal}</div>
+      <div><strong>Omzet / Bln:</strong> ${fmtRp(r.monthlySales)}</div><div><strong>Status Audit:</strong> ${r.status}</div>
+    </div>
+    <div style="background:var(--surface-2); padding:10px; border-radius:8px; font-size:12px;">
+      <div><strong>Hash SHA-256:</strong> <span class="mono">${r.hash}</span></div>
+      <div><strong>Prev Hash:</strong> <span class="mono">${r.prevHash}</span></div>
+      <div><strong>Catatan Waktu:</strong> ${r.ts} (${r.type})</div>
+    </div>
+  `;
+  document.getElementById("entryModal").classList.add("open");
+}
+async function toggleAuditStatus(id) {
+  const r = state.records.find(x => x.id === id);
+  if (!r) return;
+  r.status = r.status === "System-Validated" ? "Shariah-Board-Audited" : "System-Validated";
+  r.type = "AMEND"; r.ts = nowStr();
+  await rebuildHashes(); renderAll();
+  toast(`Status ${id} diperbarui menjadi ${r.status} (AMEND).`);
+}
+async function voidRecord(id) {
+  const r = state.records.find(x => x.id === id);
+  if (!r) return;
+  r.type = "VOID"; r.active = false; r.ts = nowStr();
+  await rebuildHashes(); renderAll();
+  toast(`Rekaman ${id} ditandai VOID (append-only, jejak tetap tersimpan).`);
+}
+async function resetDemoData() {
+  state.records = JSON.parse(JSON.stringify(INITIAL_RECORDS));
+  await rebuildHashes(); renderAll();
+  toast("Data contoh berhasil dipulihkan.");
+}
+function closeModal() { document.getElementById("entryModal").classList.remove("open"); }
+
+/* Simulator */
+function runSimulator() {
+  const corpus = Number(document.getElementById("simCorpus").value) || 1000000000;
+  const rate = Number(document.getElementById("simRate").value) || 0.055;
+  const ticket = Math.max(500000, Number(document.getElementById("simTicket").value) || 2500000);
+  const npf = Number(document.getElementById("simNpf").value) || 0.05;
+
+  const grossYield = corpus * rate;
+  const nazhirMax = grossYield * 0.10;
+  const poolYear = grossYield - nazhirMax;
+  const poolCycle = poolYear; // annual disbursement pool across 2 revolving 6-month cycles
+  const umkmCycle1 = Math.floor(poolCycle / ticket);
+  const umkmRevolved = Math.floor(umkmCycle1 * (1 - npf));
+  const totalServed = umkmCycle1 + umkmRevolved;
+
+  document.getElementById("simOutputCard").innerHTML = `
+    <h3 style="font-size:15.5px; margin-bottom:14px;">Ringkasan Proyeksi Tahunan (1 Tahun Bergulir)</h3>
+    <div class="hc-row" style="border-color:var(--border);"><span>Imbal Hasil Bersih CWLD / thn</span><strong>${fmtRp(grossYield)}</strong></div>
+    <div class="hc-row" style="border-color:var(--border);"><span>Batas Hak Kelola Nazhir (&le; 10%)</span><strong>${fmtRp(nazhirMax)}</strong></div>
+    <div class="hc-row" style="border-color:var(--border);"><span>Dana Mauquf 'Alaih (Qardhul Hasan)</span><strong>${fmtRp(poolYear)}</strong></div>
+    <div class="hc-row" style="border-color:var(--border);"><span>UMKM Siklus 1 (Bulan 1&ndash;6)</span><strong>${umkmCycle1} unit</strong></div>
+    <div class="hc-row" style="border-color:var(--border);"><span>UMKM Siklus 2 (Revolving setelah NPF)</span><strong>${umkmRevolved} unit</strong></div>
+    <div class="hc-row" style="border-color:var(--border);"><span>Total Layanan UMKM / Tahun</span><strong style="color:var(--emerald);font-size:16px;">${totalServed} unit UMKM</strong></div>
+  `;
+}
+
+/* Exports */
+function downloadBlob(content, name, mime) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = name; a.click();
+}
+function exportCsv() {
+  const hdr = "id,name,district,akad,plafon,score,halal,status,type,hash";
+  const rows = state.records.map(r => `${r.id},"${r.name}",${r.district},${r.akad},${r.plafon},${r.score},${r.halal},${r.status},${r.type},${r.hash}`);
+  downloadBlob([hdr, ...rows].join("\n"), "portofolio_waqaf_lens.csv", "text/csv");
+  toast("Portofolio CSV berhasil diekspor.");
+}
+function exportJsonAudit() {
+  downloadBlob(JSON.stringify({ platform: "WAQAF-LENS", anchorRoot: state.anchorRoot, exportedAt: nowStr(), records: state.records }, null, 2), "audit_bundle_waqaf_lens.json", "application/json");
+  toast("Bundel audit JSON berhasil diekspor.");
+}
+
+initState();
+</script>
+</body>
+</html>
