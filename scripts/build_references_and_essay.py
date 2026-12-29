@@ -841,17 +841,23 @@ p_w.paragraph_format.space_after = Pt(6)
 p_w.paragraph_format.line_spacing = 1.2
 write_rich_runs(p_w, "Prototipe web WAQAF-LENS dirancang sebagai aplikasi multi-halaman yang mendukung unggah berkas CSV arus kas harian, pencatatan *append-only* (*CREATE/AMEND/VOID*), sinkronisasi metrik lintas halaman melalui penyimpanan lokal peramban, verifikasi rantai *hash* SHA-256, serta ekspor laporan CSV dan JSON. Tampilan ditangkap pada *viewport* rapat agar seluruh label terbaca jelas pada halaman A4 tanpa perbesaran.", font_pt=10.5)
 
+p_links = doc.add_paragraph()
+p_links.paragraph_format.space_before = Pt(0)
+p_links.paragraph_format.space_after = Pt(2)
+p_links.paragraph_format.line_spacing = 1.15
+write_rich_runs(p_links, "Tautan Aplikasi Live (Vercel): https://waqaf-lens-iyiec2027.vercel.app\nRepositori Kode & Data Reproducible (GitHub): https://github.com/prince-salman/waqaf-lens-iyiec2027", font_pt=9.5)
+
 add_fig(
     doc,
     os.path.join(ASSETS, "web_ss1_landing.png"),
-    13.5,
+    11.6,
     "Gambar L1. Halaman awal (landing page) WAQAF-LENS dengan bilah metrik waktu nyata, ringkasan tata kelola syariah, dan navigasi multi-halaman."
 )
 
 add_fig(
     doc,
     os.path.join(ASSETS, "web_ss2_scoring.png"),
-    13.5,
+    11.6,
     "Gambar L2. Modul unggah CSV arus kas harian dan kartu skor terjelaskan yang menampilkan status gerbang syariah keras serta bobot tiap pilar penilaian."
 )
 
